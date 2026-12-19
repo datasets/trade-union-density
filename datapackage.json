@@ -93,7 +93,7 @@
   "views": [
     {
       "name": "union-density",
-      "title": "Union membership has collapsed in Australia and the US, and fallen far less in Sweden",
+      "title": "Union membership has collapsed in Australia and the US; in Sweden two in three employees still belong",
       "description": "Trade union members as a share of employees, percent: Australia (dark), the United States (grey, dashed) and Sweden (grey), 1960 to date. The long-run lines cross breaks in series where sources changed.",
       "resourceName": "union-density",
       "specType": "plot",
