@@ -20,4 +20,4 @@ OECD and AIAS, [trade union density and collective bargaining coverage](https://
 
 ## Upkeep
 
-Living, updated monthly. The OECD and AIAS update the series about once a year; a GitHub Action (`.github/workflows/update.yml`) checks on the 10th of each month (`scripts/fetch.sh`), rebuilds the CSV (`scripts/build.py`) and commits it when it changes, after a data check.
+Frozen snapshot of 19 December 2026. The OECD and AIAS update the series about once a year; the OECD's data service refuses automated requests from GitHub's servers, so the snapshot is refreshed by hand: `scripts/fetch.sh` downloads the series and `scripts/build.py` rebuilds the CSV.

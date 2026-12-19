@@ -2,7 +2,7 @@
   "name": "trade-union-density",
   "title": "Trade Union Membership and Collective Bargaining by Country Since 1960",
   "description": "Union membership has collapsed in much of the rich world: in Australia from 54% of employees in 1960 to 12% in 2024, and in the United States from 31% to 10% in 2025. It stays high in Iceland (91% in 2023), Denmark and Sweden (about two thirds). Trade union density and collective bargaining coverage for 38 OECD countries and the OECD average from 1960, from the OECD and AIAS.",
-  "status": "monitored",
+  "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
     "trade union density",
@@ -34,21 +34,8 @@
     }
   ],
   "upkeep": {
-    "mode": "living",
-    "refresh": "monthly",
-    "workflow": ".github/workflows/update.yml",
-    "maxLagDays": 500,
-    "gate": {
-      "resources": {
-        "union-density": {
-          "key": [
-            "country_code",
-            "year"
-          ],
-          "minRows": 1900
-        }
-      }
-    }
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
   },
   "resources": [
     {
