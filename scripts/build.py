@@ -7,7 +7,7 @@ STATUS = {"A": "", "E": "estimated", "B": "break in series"}
 vals, names = {}, {}
 for code, col in (("TUD", "union_density"), ("CBC", "bargaining_coverage")):
     for r in csv.DictReader(open(os.path.join(A, f"oecd-{code}.csv"), encoding="utf-8-sig")):
-        assert r["UNIT_MEASURE"] == "PT_SAL", r["UNIT_MEASURE"]
+        assert r["UNIT_MEASURE"] == "PT_SAL" and r["MEASURE"] == code, (r["UNIT_MEASURE"], r["MEASURE"])
         key = (r["REF_AREA"], int(r["TIME_PERIOD"]))
         names[r["REF_AREA"]] = r["Reference area"]
         rec = vals.setdefault(key, {})
