@@ -1,0 +1,208 @@
+{
+  "name": "trade-union-density",
+  "title": "Trade Union Membership and Collective Bargaining by Country Since 1960",
+  "description": "Union membership has collapsed in much of the rich world: from 54% of employees in 1960 to 12% in Australia, and from 31% to 10% in the United States. It stays high in Iceland (91%), Denmark and Sweden (about two thirds). Trade union density and collective bargaining coverage for 39 OECD countries from 1960, from the OECD and AIAS.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "trade union density",
+    "union membership by country",
+    "collective bargaining coverage",
+    "union decline",
+    "OECD union data",
+    "ICTWSS",
+    "Ghent system",
+    "union membership US UK Australia",
+    "labour unions statistics",
+    "share of workers in a union"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International: package licence selected by DataHub, as for its other OECD datasets. Our understanding is that OECD's data terms permit reuse with attribution; this is not a quotation of an explicit CC BY 4.0 designation for this table (the OECD terms page refuses scripted access). Credit: OECD and AIAS, Trade union density and Collective bargaining coverage.",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD Data Explorer (SDMX), Trade union density (DSD_TUD_CBC@DF_TUD) and Collective bargaining coverage (DSD_TUD_CBC@DF_CBC), OECD and AIAS",
+      "path": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TUD_CBC@DF_TUD,1.0/all"
+    },
+    {
+      "title": "OECD/AIAS ICTWSS database",
+      "path": "https://www.oecd.org/en/data/datasets/oecdaias-ictwss-database.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 500,
+    "gate": {
+      "resources": {
+        "union-density": {
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "minRows": 1900
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "union-density",
+      "path": "data/union-density.csv",
+      "title": "Trade union density and collective bargaining coverage by country and year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "union_density",
+            "type": "number",
+            "description": "Trade union members as a share of employees, percent."
+          },
+          {
+            "name": "union_density_note",
+            "type": "string",
+            "description": "\"estimated\" or \"break in series\" where the OECD flags the value; blank otherwise."
+          },
+          {
+            "name": "bargaining_coverage",
+            "type": "number",
+            "description": "Employees covered by collective agreements as a share of employees with the right to bargain, percent."
+          },
+          {
+            "name": "bargaining_coverage_note",
+            "type": "string",
+            "description": "\"estimated\" or \"break in series\" where flagged; blank otherwise."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "union-density",
+      "title": "Union membership has collapsed in Australia and the US but not in Sweden",
+      "description": "Trade union members as a share of employees, percent: Australia (dark), the United States and Sweden (grey), 1960 to date.",
+      "resourceName": "union-density",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 40,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            90
+          ],
+          "label": "Union members (% of employees)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "union_density",
+            "stroke": "#8b929d",
+            "filter": [
+              {
+                "field": "country_code",
+                "eq": "SWE"
+              },
+              {
+                "field": "union_density",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "union_density",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,3",
+            "filter": [
+              {
+                "field": "country_code",
+                "eq": "USA"
+              },
+              {
+                "field": "union_density",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "union_density",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "country_code",
+                "eq": "AUS"
+              },
+              {
+                "field": "union_density",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1997,
+                "v": 85,
+                "t": "Sweden"
+              },
+              {
+                "year": 1962,
+                "v": 58,
+                "t": "Australia"
+              },
+              {
+                "year": 1962,
+                "v": 26,
+                "t": "United States"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}
