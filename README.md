@@ -3,7 +3,7 @@ Are trade unions disappearing? This dataset gives the share of employees who bel
 ## What stands out
 
 - **Membership has collapsed in much of the rich world.** In Australia union members made up 54% of employees in 1960 and 12% in 2024; in the United States 31% in 1960 and 10% in 2025; in the UK membership peaked at 52% in 1980 and was 22% in 2025.
-- **The Nordic countries are the exception.** Iceland's membership was about 91% in 2023, Denmark's 68% and Sweden's 66% in 2025. In Denmark and Sweden unemployment insurance is run through union-linked funds (the "Ghent system"); in Iceland the state pays it. Sweden has fallen from 84% in 1993.
+- **Membership stays highest in the Nordic countries.** Iceland's was about 91% in 2023, Denmark's 68%, Sweden's 66% and Finland's and Norway's 53% in 2025. Belgium comes next, with 45% in 2024, up from 37% in 1960. In Denmark and Sweden unemployment insurance is run through union-linked funds (the "Ghent system"); in Iceland the state pays it. Sweden has fallen from 84% in 1993.
 - **Membership is not the same as coverage.** Only about 10% of French employees were union members in 2019 (the latest figure), but 98% are covered by collective agreements, because agreements are extended to whole sectors. In the US both are about 10-11%.
 
 ## Data
